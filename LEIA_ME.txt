@@ -1,0 +1,51 @@
+VALE DAS BRASAS - MULTIPLAYER (BETA)  |  seu jogo completo + servidor
+=====================================================================
+Precisa do Node.js 18+ (nodejs.org). Não precisa de npm install.
+
+POR QUE O ONLINE NÃO ABRE?
+O modo online precisa do servidor rodando (node server.js). Abrir o index.html direto, ou
+hospedar só o arquivo (GitHub Pages etc.), não tem servidor, então não conecta.
+
+MODO OFFLINE: CO-OP LOCAL (sem internet, sem servidor)
+No menu inicial toque em "👥 Co-op local (2 jogadores)". Funciona abrindo o index.html direto.
+- Jogador 1: WASD + Espaço (como sempre). Jogador 2: setas + Enter (ou o 2º controle).
+- Os dois dividem o mesmo mundo, itens e progresso (o save continua normal).
+- O Jogador 2 corta árvores, quebra pedras e luta; se cair, volta ao lado do Jogador 1.
+
+JOGAR ONLINE
+1. Abra o terminal nesta pasta e rode:  node server.js
+2. Abra http://localhost:3000 e toque em "🌐 Multiplayer (beta)" (abra em 2 abas para testar).
+
+COM AMIGOS
+- Mesma rede Wi-Fi: http://IP-DO-SEU-PC:3000 (celular também).
+- Internet, rápido: com o servidor rodando, use  npx cloudflared tunnel --url http://localhost:3000
+- Site próprio: suba esta pasta no Render/Railway como "Web Service" (início: node server.js).
+  O servidor entrega o jogo e o multiplayer no mesmo link (https/wss automático).
+  Se você já tem sw.js, manifest.webmanifest e icon-192.png, coloque na mesma pasta.
+
+DOIS TIPOS DE ONLINE (no botão "🌐 Multiplayer")
+1) MUNDO ABERTO (🌍): um mundo público onde todo mundo entra, cria vilas, conversa e constrói junto.
+2) SERVIDORES PRIVADOS: qualquer jogador toca em "➕ Criar servidor", escolhe o nome, a senha
+   (deixe vazio para sem senha 🔒) e o máximo de jogadores (2 a 30). A lista mostra os servidores
+   com jogadores/limite (ex.: 3/8). Cada servidor tem o próprio mundo, vilas e construções.
+   Servidores privados vazios por 7 dias são apagados.
+
+DENTRO DE UM SERVIDOR
+- Cada jogador escolhe nome, personagem e vila.
+- "Criar minha vila": ganha fogueira, postes e um código de 4 letras (botão no canto da tela copia).
+  Os amigos usam "Entrar em uma vila" com o código. Quem é da mesma vila aparece com "●".
+- Vila Inicial (código INIC): aberta a todos do servidor.
+- Compartilhado: jogadores, chat, vilas, dia e noite e construções. Só seu: itens, bichos,
+  moradores NPC, povos isolados e missões.
+- O online NÃO mexe no seu save do jogo solo.
+- Tudo fica salvo em mundos.json (no Render grátis o disco é apagado ao reiniciar).
+
+CONTROLES: os do jogo + Enter abre o chat (no celular, botão 💬 Chat).
+
+JOGO NO NETLIFY (ou outro site sem servidor)
+O Netlify só guarda arquivos, não roda o servidor. Opções:
+A) Publique esta pasta inteira no Render/Railway (Web Service, início: node server.js) e use o link dele:
+   jogo e servidor ficam juntos, sem configurar nada.
+B) Deixe o jogo no Netlify e o servidor em outro lugar: abra o index.html, ache  var VB_SERVER=''
+   e coloque o endereço do servidor, ex.: var VB_SERVER='wss://meu-servidor.onrender.com'
+   (precisa ser wss://, porque o Netlify é https). Ou digite o endereço em Multiplayer > Servidor.
