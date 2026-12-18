@@ -1,1 +1,0 @@
-{"name":"vale-das-brasas-multiplayer","version":"0.2.0","scripts":{"start":"node server.js"},"engines":{"node":">=18"}}
